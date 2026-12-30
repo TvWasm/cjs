@@ -55,6 +55,20 @@ class UpdateCmgTests(unittest.TestCase):
         build("2051121303")
         self.assertEqual(self.out.stat().st_mtime_ns, stamp)
 
+    def test_omitted_channels_survive_until_replaced(self):
+        def build(*more):
+            cmg.refresh(self.root, directory(*self.rows, *more))
+            return self.out.read_text(encoding="utf-8")
+        original = build(record("600190400", "陕西卫视", "weishi", "2029795103"))
+        self.assertEqual(original, build())
+        self.assertEqual(original, build())
+        changed = build(record("610190400", "陕西卫视", "weishi", "2051219401"))
+        self.assertNotIn("id=600190400&", changed)
+        self.assertEqual(changed.count("陕西卫视"), 1)
+        renamed = build(record("610190400", "新名称", "weishi", "2051219401"))
+        self.assertNotIn("陕西卫视", renamed)
+        self.assertEqual(renamed.count("id=610190400&"), 1)
+
     def test_partial_and_malformed_responses_preserve_previous(self):
         good = directory(*self.rows)
         cmg.refresh(self.root, good)

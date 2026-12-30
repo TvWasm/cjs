@@ -12,6 +12,9 @@ DIRECTORY = "https://capi.yangshipin.cn/api/oms/pc/page/PG00000004"
 BASE = "https://raw.githubusercontent.com/TvWasm/cjs/main/"
 GROUPS = {"yangshi": "央视频道", "weishi": "卫视频道"}
 LIMIT = 1024 * 1024
+PRIOR_ROUTE = re.compile(
+    r'^#EXTINF:-1(?: tvg-id="[A-Za-z0-9+]+")? group-title="([^"\n]+)",([^"\r\n<>,#|]{1,96})\n'
+    + re.escape(BASE) + r'cmg\.cjs\?id=([0-9]{6,16})&cnlid=([0-9]{6,16})$', re.MULTILINE)
 
 
 def varint(data, pos):
@@ -97,15 +100,27 @@ def render(rows, cctv, previous):
     labels = dict(re.findall(r'tvg-id="(CCTV[0-9]+\+?)"[^\n]*?,([^\n]+)', backup))
     if header != "#EXTM3U" or not labels or BASE + "cctv.cjs?id=" not in backup:
         raise ValueError("Missing CCTV fallback playlist")
+    # The PC guide omits some playable channels. Retain only known CMG
+    # records, never an old route when the same channel has a new PID.
+    live_pids = {pid for _, _, pid, _ in rows}
     lines = ["#EXTM3U", ""]
     for section, title in GROUPS.items():
+        names = set()
         for group, name, pid, cnlid in rows:
             if group != section:
                 continue
             key = {"CCTV16-HD": "CCTV16", "CCTV16(4K）": "CCTV16（4K）"}.get(name, name)
             epg = f' tvg-id="{key}"' if key in labels else ""
-            lines.append(f'#EXTINF:-1{epg} group-title="{title}",{labels.get(key, key)}')
+            label = labels.get(key, key)
+            names.add(label)
+            lines.append(f'#EXTINF:-1{epg} group-title="{title}",{label}')
             lines.append(f"{BASE}cmg.cjs?id={pid}&cnlid={cnlid}")
+        for match in PRIOR_ROUTE.finditer(previous):
+            group, label, pid, _ = match.groups()
+            if group == title and label not in names and pid not in live_pids and label.isprintable():
+                lines.append(match.group())
+                names.add(label)
+                live_pids.add(pid)
         if section == "yangshi":
             lines.append(backup)
     return "\n".join(lines) + "\n"
@@ -116,7 +131,8 @@ def refresh(root, data):
     previous = path.read_text(encoding="utf-8")
     rows = channels(data)
     content = render(rows, (root / "cctv.m3u").read_text(encoding="utf-8"), previous)
-    print(f"Yangshipin: {len(rows)}. CCTV: {content.count(BASE + 'cctv.cjs?id=')}.")
+    retained = content.count(BASE + "cmg.cjs?id=") - len(rows)
+    print(f"Yangshipin: {len(rows)}. Retained: {retained}. CCTV: {content.count(BASE + 'cctv.cjs?id=')}.")
     if previous == content:
         print("cmg.m3u unchanged")
         return
