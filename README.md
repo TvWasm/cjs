@@ -14,7 +14,7 @@ NativeWasmTv 的站点插件，兼容 Ku9 JS，并提供按站点独立的 C 原
 https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.m3u
 ```
 
-[自动更新任务](https://github.com/TvWasm/cjs/actions/workflows/update-cmg.yml)每 6 小时同步一次央视频目录，保留央视网备用线路。目录暂时缺少的频道沿用上次的播放地址，重新收录后优先使用新地址。上游响应异常时保留上次成功的版本。订阅地址不变，刷新频道列表即可更新。
+[自动更新任务](https://github.com/TvWasm/cjs/actions/workflows/update-cmg.yml)每 6 小时同步一次央视频目录，过滤标记为 VIP 的频道，保留限免频道和央视网备用线路。目录暂时缺少的频道沿用上次的播放地址，重新收录后优先使用新地址。上游响应异常时保留上次成功的版本。订阅地址不变，刷新频道列表即可更新。
 
 央视频线路使用 `cmg.cjs?id=<频道 PID>&cnlid=<直播流 ID>`。只识别 `id` 的旧客户端仍依赖内置映射。频道出现在目录中不代表当前账号或地区一定能播放。
 

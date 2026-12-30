@@ -31,7 +31,8 @@ def main():
         playback=site['playback']
         for source in site['sources']:
             assert urlsplit(source).scheme in ('http','https') and source.endswith('.cjs')
-            assert json.loads(local(source).read_text('utf-8'))==probe
+            descriptor=local(source).read_bytes()
+            assert len(descriptor)<=2048 and json.loads(descriptor)==dict(probe, site=site)
             playlist=local(source).with_suffix('.m3u')
             if not playlist.is_file(): continue # Channel examples are optional for third-party repositories.
             lines=playlist.read_text('utf-8').splitlines()

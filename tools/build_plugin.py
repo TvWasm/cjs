@@ -47,8 +47,16 @@ def main():
         entry['sources']=[f"{BASE}/{cfg['alias']}.cjs"]
         if 'playback' in cfg: entry['playback']=cfg['playback']
         catalog.append(entry)
+        if not args.catalog_only and args.site and site.name != args.site: continue
+        # Direct .cjs imports can precede catalog discovery on a clean host.
+        # Keep version.cjs tiny and supply the matching routing entry in the alias.
+        probe=dict(v=cfg['version'],id=site.name,manifest=base+'/plugin.json')
+        if args.catalog_only and json.loads((site/'version.cjs').read_text('utf-8')) != probe:
+            raise ValueError(f"{site.name}: build the site release before publishing its alias")
+        alias=compact(dict(probe, site=entry))
+        if len(alias)>2048: raise ValueError(f"{site.name}: descriptor exceeds host probe limit")
+        outputs[ROOT/(cfg['alias']+'.cjs')]=alias
         if args.catalog_only: continue
-        if args.site and site.name != args.site: continue
         scripts={p.relative_to(site/'scripts').as_posix():p.read_text('utf-8').strip()
                  for p in sorted((site/'scripts').rglob('*')) if p.is_file()}
         if (site/'main.js').is_file(): scripts['main.js']=(site/'main.js').read_text('utf-8').strip()
@@ -79,10 +87,7 @@ def main():
                 raise ValueError(f"{site.name}: increase version before changing published script/SO bytes")
         outputs[runtime_path]=runtime_bytes
         outputs[site/'plugin.json']=compact(manifest)
-        probe=dict(v=cfg['version'],id=site.name,manifest=base+'/plugin.json')
         outputs[site/'version.cjs']=compact(probe)
-        # Keep familiar root URL entry points, each now points to one site only.
-        outputs[ROOT/(cfg['alias']+'.cjs')]=compact(probe)
     catalog_bytes=compact(dict(protocol=PROTOCOL,sites=catalog))
     outputs[ROOT/'catalog.json']=catalog_bytes
     for path, data in outputs.items():

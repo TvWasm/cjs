@@ -53,6 +53,17 @@ def fields(data):
         pos += size
 
 
+def vip_only(tags):
+    # Channel field 16 is a list of badges. The paid-channel flag (7) is
+    # also set on limited-free channels (30001), which should stay visible.
+    for key, badge in fields(tags):
+        if key == 1:
+            tag = dict(fields(badge))
+            if tag.get(1) == b"30002" or tag.get(2) == "电视-pid-VIP".encode():
+                return True
+    return False
+
+
 def channels(data):
     if not data or len(data) > LIMIT:
         raise ValueError("Unexpected directory size")
@@ -69,7 +80,8 @@ def channels(data):
         for kind, item in module:
             if kind != 15:
                 continue
-            row = dict(fields(item))
+            parts = list(fields(item))
+            row = dict(parts)
             if row.get(1) != b"tv-channel-list":
                 continue
             # The public PC directory uses field 4 for the page PID, 6 for
@@ -81,7 +93,8 @@ def channels(data):
                 raise ValueError("Invalid M3U channel name")
             if not all(re.fullmatch(r"[0-9]{6,16}", n) for n in (pid, cnlid)):
                 raise ValueError("Invalid channel ID")
-            record = (group, name, pid, cnlid)
+            vip = any(vip_only(value) for key, value in parts if key == 16)
+            record = (group, name, pid, cnlid, vip)
             if pid in seen and seen[pid] != record:
                 raise ValueError(f"Conflicting records for PID {pid}")
             seen[pid] = record
@@ -89,9 +102,11 @@ def channels(data):
 
 
 def render(rows, cctv, previous):
-    counts = Counter(row[0] for row in rows)
-    old_count = previous.count(BASE + "cmg.cjs?id=")
-    if counts["yangshi"] < 30 or counts["weishi"] < 18 or len(rows) * 5 < old_count * 4:
+    counts = Counter(group for group, _, _, _, vip in rows if not vip)
+    blocked = {pid for _, _, pid, _, vip in rows if vip}
+    prior = list(PRIOR_ROUTE.finditer(previous))
+    old_count = sum(match[3] not in blocked for match in prior)
+    if counts["yangshi"] < 27 or counts["weishi"] < 18 or sum(counts.values()) * 5 < old_count * 4:
         raise ValueError(f"Suspicious directory size: {dict(counts)}, previous total {old_count}")
 
     # Reuse the local CCTV labels and EPG IDs so both routes merge by name.
@@ -102,20 +117,24 @@ def render(rows, cctv, previous):
         raise ValueError("Missing CCTV fallback playlist")
     # The PC guide omits some playable channels. Retain only known CMG
     # records, never an old route when the same channel has a new PID.
-    live_pids = {pid for _, _, pid, _ in rows}
+    # Include VIP entries in both sets so the previous playlist cannot
+    # reintroduce a paid channel under an older name or PID.
+    live_pids = {pid for _, _, pid, _, _ in rows}
     lines = ["#EXTM3U", ""]
     for section, title in GROUPS.items():
         names = set()
-        for group, name, pid, cnlid in rows:
+        for group, name, pid, cnlid, vip in rows:
             if group != section:
                 continue
             key = {"CCTV16-HD": "CCTV16", "CCTV16(4K）": "CCTV16（4K）"}.get(name, name)
             epg = f' tvg-id="{key}"' if key in labels else ""
             label = labels.get(key, key)
             names.add(label)
+            if vip:
+                continue
             lines.append(f'#EXTINF:-1{epg} group-title="{title}",{label}')
             lines.append(f"{BASE}cmg.cjs?id={pid}&cnlid={cnlid}")
-        for match in PRIOR_ROUTE.finditer(previous):
+        for match in prior:
             group, label, pid, _ = match.groups()
             if group == title and label not in names and pid not in live_pids and label.isprintable():
                 lines.append(match.group())
@@ -131,8 +150,10 @@ def refresh(root, data):
     previous = path.read_text(encoding="utf-8")
     rows = channels(data)
     content = render(rows, (root / "cctv.m3u").read_text(encoding="utf-8"), previous)
-    retained = content.count(BASE + "cmg.cjs?id=") - len(rows)
-    print(f"Yangshipin: {len(rows)}. Retained: {retained}. CCTV: {content.count(BASE + 'cctv.cjs?id=')}.")
+    excluded = sum(1 for *_, vip in rows if vip)
+    retained = content.count(BASE + "cmg.cjs?id=") - (len(rows) - excluded)
+    print(f"Yangshipin: {len(rows)}. VIP excluded: {excluded}. Retained: {retained}. "
+          f"CCTV: {content.count(BASE + 'cctv.cjs?id=')}.")
     if previous == content:
         print("cmg.m3u unchanged")
         return

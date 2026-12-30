@@ -51,6 +51,22 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(alias, (self.root / 'cctv.cjs').read_bytes())
         self.assertEqual(before, {p: p.read_bytes() for p in self.site.rglob('*') if p.is_file()})
 
+    def test_direct_import_carries_playback_without_a_cached_catalog(self):
+        self.tool('build_plugin.py')
+        root_alias = self.root / 'cctv.cjs'
+        version = (self.site / 'version.cjs').read_bytes()
+        probe = json.loads(version)
+        self.assertNotIn('site', probe)
+        root_alias.write_bytes(version)
+        self.tool('verify_plugin.py', success=False)
+        self.tool('build_plugin.py', '--catalog-only')
+        descriptor = json.loads(root_alias.read_bytes())
+        routing = descriptor.pop('site')
+        self.assertEqual(descriptor, probe)
+        self.assertEqual(routing['playback']['page'].format(id='cctv2'), 'https://tv.cctv.com/live/cctv2/')
+        self.assertEqual((self.site / 'version.cjs').read_bytes(), version)
+        self.tool('verify_plugin.py')
+
     def test_changed_script_requires_version_bump_without_partial_publication(self):
         runtime = (self.site / 'dist/runtime.json').read_bytes()
         with (self.site / 'main.js').open('a', encoding='utf-8') as output:

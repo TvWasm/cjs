@@ -16,9 +16,11 @@ def field(tag, data):
     return number(tag * 8 + 2) + number(len(data)) + data
 
 
-def record(pid, name, group, cnlid):
+def record(pid, name, group, cnlid, badges=()):
+    tags = b"".join(field(16, field(1, field(1, code) + field(2, label.encode())))
+                    for code, label in badges)
     return field(15, b"".join(field(i, val.encode()) for i, val in (
-        (1, "tv-channel-list"), (2, name), (4, pid), (6, cnlid), (11, group))))
+        (1, "tv-channel-list"), (2, name), (4, pid), (6, cnlid), (11, group))) + tags)
 
 
 def directory(*records):
@@ -68,6 +70,22 @@ class UpdateCmgTests(unittest.TestCase):
         renamed = build(record("610190400", "新名称", "weishi", "2051219401"))
         self.assertNotIn("陕西卫视", renamed)
         self.assertEqual(renamed.count("id=610190400&"), 1)
+
+    def test_vip_never_restored_by_previous_pid_or_label(self):
+        def refresh(pid, name, badges=()):
+            extra = record(pid, name, "yangshi", "2026874403", badges)
+            cmg.refresh(self.root, directory(*self.rows, extra))
+            return self.out.read_text(encoding="utf-8")
+        free = [(b"30001", "电视-pid-限免")]
+        vip = [(b"30002", "电视-pid-VIP")]
+        for pid, name in [("600099637", "新名称"), ("610099637", "世界地理")]:
+            self.assertIn("世界地理", refresh("600099637", "世界地理", free))
+            result = refresh(pid, name, vip + [(b"30004", "电视-pid-4k")])
+            self.assertNotIn("世界地理", result)
+            self.assertNotIn("新名称", result)
+            self.assertNotIn("id=600099637&", result)
+            self.assertEqual(result, refresh(pid, name, vip))
+        self.assertIn("世界地理", refresh("600099637", "世界地理", free))
 
     def test_partial_and_malformed_responses_preserve_previous(self):
         good = directory(*self.rows)

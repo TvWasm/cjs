@@ -8,7 +8,7 @@ Pure JS plugins keep the existing Ku9 interface; no separate pure-JS protocol is
 
 ```
 catalog.json                   # shared discovery/routing index; no root plugin.json copy
-cmg.cjs / cctv.cjs / gxtv.cjs   # aliases for per-site version.cjs
+cmg.cjs / cctv.cjs / gxtv.cjs   # version fields plus a site routing entry
 sites/<domain>/
   site.json                    # build settings, integer version, quality mapping
   main.js and/or scripts/      # only this site's JavaScript/templates
@@ -22,8 +22,9 @@ sites/<domain>/
   dist/x86/<module>.so          # API 14+, r17c Clang
 ```
 
-The host still requires `catalog.json` for discovery and channel routing; per-site
-isolation does not remove that dependency. The redundant root `plugin.json` copy is
+The host uses `catalog.json` for site discovery. A direct channel descriptor also
+includes its catalog entry as `site` so a first launch can resolve playback without
+a cached catalog. The redundant root `plugin.json` copy is
 removed; custom catalog settings using that old URL should use `catalog.json` instead.
 Each `sites/<domain>/plugin.json` remains required as the site's artifact manifest.
 
@@ -81,7 +82,8 @@ no `webview://` prefix is needed. `cctv.cjs?id=cctv1` selects CCTV and
 Each catalog site registers `sources` (online descriptor aliases) and `playback`
 (`page` URL template plus required `parameters` regex rules), owned by its `site.json`.
 The host strips the channel query before matching an exact registered descriptor URL;
-the site's canonical `config` URL is also accepted. Local paths, unregistered descriptors,
+the site's canonical `config` URL is also accepted. Self-contained descriptors provide
+their own routing metadata. Local paths,
 missing/invalid required parameters, duplicate keys, fragments and URL credentials are rejected.
 Only configured GitHub accelerator prefixes are unwrapped for descriptor matching.
 

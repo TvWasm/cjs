@@ -1,0 +1,2 @@
+# The manifest records checksums of the exact bytes served by GitHub Raw.
+sites/*/dist/runtime.json text eol=lf
