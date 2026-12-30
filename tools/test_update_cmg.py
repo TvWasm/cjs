@@ -51,11 +51,32 @@ class UpdateCmgTests(unittest.TestCase):
         self.assertEqual(new, old.replace("2025561303", "2051121303"))
         self.assertIn('tvg-id="CCTV1" group-title="央视频道",CCTV-1 综合', new)
         self.assertEqual(new.count("cmg.cjs?id="), 66)
-        self.assertIn(self.backup.split("\n\n", 1)[1], new)
+        for line in self.backup.splitlines():
+            if line.startswith(cmg.BASE):
+                self.assertEqual(new.splitlines().count(line), 1)
         self.assertLess(new.index("cmg.cjs?id="), new.index("cctv.cjs?id="))
         stamp = self.out.stat().st_mtime_ns
         build("2051121303")
         self.assertEqual(self.out.stat().st_mtime_ns, stamp)
+
+    def test_legacy_routes_follow_their_channel_across_refreshes(self):
+        extra = [record(str(610000000 + i), name, "weishi", str(2050000000 + i))
+                 for i, name in enumerate(cmg.REGIONAL_PAGES)]
+        cmg.refresh(self.root, directory(*self.rows, *extra))
+        original = self.out.read_text(encoding="utf-8")
+        self.assertLess(original.index("cctv.cjs?id=cctv6\n"), original.index("cmg.cjs?id=600000005&"))
+        for i, (name, page) in enumerate(cmg.REGIONAL_PAGES.items()):
+            label = f'#EXTINF:-1 group-title="卫视频道",{name}\n'
+            self.assertIn(f'{label}{page}\n{label}{cmg.BASE}cmg.cjs?id={610000000+i}&', original)
+            self.assertEqual(original.count(page), 1)
+        for _ in range(2):
+            cmg.refresh(self.root, directory(*self.rows))
+            self.assertEqual(original, self.out.read_text(encoding="utf-8"))
+        paid = record("610000000", "吉林卫视", "weishi", "2050000000", [(b"30002", "VIP")])
+        cmg.refresh(self.root, directory(*self.rows, paid))
+        final = self.out.read_text(encoding="utf-8")
+        self.assertNotIn(cmg.REGIONAL_PAGES["吉林卫视"], final)
+        self.assertNotIn("吉林卫视", final)
 
     def test_omitted_channels_survive_until_replaced(self):
         def build(*more):

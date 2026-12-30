@@ -1,6 +1,7 @@
 import argparse, hashlib, json, struct, re
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs, quote, unquote
+from update_cmg import REGIONAL_PAGES
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://raw.githubusercontent.com/TvWasm/cjs/main'
 ELF_ABIS={
@@ -37,12 +38,15 @@ def main():
             if not playlist.is_file(): continue # Channel examples are optional for third-party repositories.
             lines=playlist.read_text('utf-8').splitlines()
             assert lines[0]=='#EXTM3U'
-            urls=[]; pending=False
+            urls=[]; pending=False; regional=0
             for line in lines[1:]:
                 if line.startswith('#EXTINF:'):
                     assert not pending and 'group-title="' in line
-                    pending=True
+                    pending=line.rsplit(',',1)[-1]
                 elif line and not line.startswith('#'):
+                    if playlist.name=='cmg.m3u' and line==REGIONAL_PAGES.get(pending):
+                        pending=False; urls.append(line); regional+=1
+                        continue
                     channel_source = line.split('?',1)[0]
                     assert pending and channel_source in source_sites
                     channel_site = source_sites[channel_source]
@@ -56,7 +60,7 @@ def main():
                         page=page.replace('{'+parameter+'}',quote(value,safe=''))
                     assert '{' not in page and urlsplit(page).hostname in channel_site['hosts']
             assert not pending and urls and len(urls)==len(set(urls))
-            print(f"verified {playlist.name}: {len(urls)} direct .cjs channels and routing")
+            print(f"verified {playlist.name}: {len(urls)-regional} CJS routes, {regional} regional pages")
         manifest=verify(local(probe['manifest']))
         assert manifest['id']==domain and manifest['version']==probe['v']
         profiles=[p for p in json.loads((ROOT/'native/profiles.json').read_text('utf-8'))

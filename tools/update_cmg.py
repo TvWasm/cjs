@@ -11,6 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = "https://capi.yangshipin.cn/api/oms/pc/page/PG00000004"
 BASE = "https://raw.githubusercontent.com/TvWasm/cjs/main/"
 GROUPS = {"yangshi": "央视频道", "weishi": "卫视频道"}
+# 1.8.0–1.8.3 resolve the PID with an APK-local stream table. Give these
+# receivers a usable first route, without dropping the current CMG record.
+# Store public watch pages only, never short-lived CDN URLs.
+REGIONAL_PAGES = {
+    "吉林卫视": "webview://https://www.jlntv.cn/tv",
+    "云南卫视": "webview://https://www.yntv.cn/live.html",
+    "新疆卫视": "webview://https://www.xjtvs.com.cn/kds/index.shtml?channelId=1796194780222297",
+}
 LIMIT = 1024 * 1024
 PRIOR_ROUTE = re.compile(
     r'^#EXTINF:-1(?: tvg-id="[A-Za-z0-9+]+")? group-title="([^"\n]+)",([^"\r\n<>,#|]{1,96})\n'
@@ -115,12 +123,25 @@ def render(rows, cctv, previous):
     labels = dict(re.findall(r'tvg-id="(CCTV[0-9]+\+?)"[^\n]*?,([^\n]+)', backup))
     if header != "#EXTM3U" or not labels or BASE + "cctv.cjs?id=" not in backup:
         raise ValueError("Missing CCTV fallback playlist")
+    # Move the existing CCTV-6 record rather than emitting a third route.
+    movie = re.search(r'^#EXTINF:-1 tvg-id="CCTV6"[^\n]*\n' +
+                      re.escape(BASE + "cctv.cjs?id=cctv6") + r'$', backup, re.MULTILINE)
     # The PC guide omits some playable channels. Retain only known CMG
     # records, never an old route when the same channel has a new PID.
     # Include VIP entries in both sets so the previous playlist cannot
     # reintroduce a paid channel under an older name or PID.
     live_pids = {pid for _, _, pid, _, _ in rows}
     lines = ["#EXTM3U", ""]
+
+    def emit(group, label, record):
+        nonlocal backup
+        if group == GROUPS["yangshi"] and label == labels.get("CCTV6") and movie:
+            lines.append(movie.group())
+            backup = backup.replace(movie.group(), "").replace("\n\n", "\n").strip()
+        if group == GROUPS["weishi"] and label in REGIONAL_PAGES:
+            lines.extend([f'#EXTINF:-1 group-title="{group}",{label}', REGIONAL_PAGES[label]])
+        lines.append(record)
+
     for section, title in GROUPS.items():
         names = set()
         for group, name, pid, cnlid, vip in rows:
@@ -132,12 +153,12 @@ def render(rows, cctv, previous):
             names.add(label)
             if vip:
                 continue
-            lines.append(f'#EXTINF:-1{epg} group-title="{title}",{label}')
-            lines.append(f"{BASE}cmg.cjs?id={pid}&cnlid={cnlid}")
+            emit(title, label, f'#EXTINF:-1{epg} group-title="{title}",{label}\n'
+                               f"{BASE}cmg.cjs?id={pid}&cnlid={cnlid}")
         for match in prior:
             group, label, pid, _ = match.groups()
             if group == title and label not in names and pid not in live_pids and label.isprintable():
-                lines.append(match.group())
+                emit(group, label, match.group())
                 names.add(label)
                 live_pids.add(pid)
         if section == "yangshi":
