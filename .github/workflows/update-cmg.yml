@@ -1,0 +1,42 @@
+name: Update cmg.m3u
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-cmg.yml'
+      - 'tools/update_cmg.py'
+      - 'tools/test_update_cmg.py'
+      - 'cctv.m3u'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cmg-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+      - name: Test directory parsing and playlist safeguards
+        run: python3 tools/test_update_cmg.py
+      - name: Refresh Yangshipin channels
+        run: python3 tools/update_cmg.py
+      - name: Publish changed playlist only
+        run: |
+          git add -- cmg.m3u
+          if git diff --cached --quiet -- cmg.m3u; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "更新央视频频道目录和直播流 ID" -- cmg.m3u
+          git push origin HEAD:main
