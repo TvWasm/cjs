@@ -1,65 +1,85 @@
 #EXTM3U
 
 #EXTINF:-1 tvg-id="CCTV1" group-title="央视频道",CCTV-1 综合
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001859
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001859&cnlid=2024078201
 #EXTINF:-1 tvg-id="CCTV2" group-title="央视频道",CCTV-2 财经
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001800
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001800&cnlid=2024075401
 #EXTINF:-1 tvg-id="CCTV3" group-title="央视频道",CCTV-3 综艺
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001801
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001801&cnlid=2024068501
 #EXTINF:-1 tvg-id="CCTV4" group-title="央视频道",CCTV-4 中文国际（亚）
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001814
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001814&cnlid=2029797101
 #EXTINF:-1 tvg-id="CCTV5" group-title="央视频道",CCTV-5 体育
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001818
-#EXTINF:-1 tvg-id="CCTV6" group-title="央视频道",CCTV-6 电影
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600108442
-#EXTINF:-1 tvg-id="CCTV7" group-title="央视频道",CCTV-7 国防军事
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600004092
-#EXTINF:-1 tvg-id="CCTV8" group-title="央视频道",CCTV-8 电视剧
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001803
-#EXTINF:-1 tvg-id="CCTV9" group-title="央视频道",CCTV-9 纪录
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600004078
-#EXTINF:-1 tvg-id="CCTV10" group-title="央视频道",CCTV-10 科教
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001805
-#EXTINF:-1 tvg-id="CCTV11" group-title="央视频道",CCTV-11 戏曲
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001806
-#EXTINF:-1 tvg-id="CCTV12" group-title="央视频道",CCTV-12 社会与法
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001807
-#EXTINF:-1 tvg-id="CCTV13" group-title="央视频道",CCTV-13 新闻
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001811
-#EXTINF:-1 tvg-id="CCTV14" group-title="央视频道",CCTV-14 少儿
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001809
-#EXTINF:-1 tvg-id="CCTV15" group-title="央视频道",CCTV-15 音乐
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001815
-#EXTINF:-1 tvg-id="CCTV16" group-title="央视频道",CCTV-16 奥林匹克
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600098637
-#EXTINF:-1 tvg-id="CCTV17" group-title="央视频道",CCTV-17 农业农村
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001810
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001818&cnlid=2024078401
 #EXTINF:-1 tvg-id="CCTV5+" group-title="央视频道",CCTV-5+ 体育赛事
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001817
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001817&cnlid=2024078001
+#EXTINF:-1 tvg-id="CCTV6" group-title="央视频道",CCTV-6 电影
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001802&cnlid=2030868901
+#EXTINF:-1 tvg-id="CCTV7" group-title="央视频道",CCTV-7 国防军事
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600004092&cnlid=2024072001
+#EXTINF:-1 tvg-id="CCTV8" group-title="央视频道",CCTV-8 电视剧
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001803&cnlid=2029793001
+#EXTINF:-1 tvg-id="CCTV9" group-title="央视频道",CCTV-9 纪录
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600004078&cnlid=2024078601
+#EXTINF:-1 tvg-id="CCTV10" group-title="央视频道",CCTV-10 科教
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001805&cnlid=2024078701
+#EXTINF:-1 tvg-id="CCTV11" group-title="央视频道",CCTV-11 戏曲
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001806&cnlid=2027248701
+#EXTINF:-1 tvg-id="CCTV12" group-title="央视频道",CCTV-12 社会与法
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001807&cnlid=2027248801
+#EXTINF:-1 tvg-id="CCTV13" group-title="央视频道",CCTV-13 新闻
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001811&cnlid=2029797201
+#EXTINF:-1 tvg-id="CCTV14" group-title="央视频道",CCTV-14 少儿
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001809&cnlid=2027248901
+#EXTINF:-1 tvg-id="CCTV15" group-title="央视频道",CCTV-15 音乐
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001815&cnlid=2027249001
+#EXTINF:-1 tvg-id="CCTV16" group-title="央视频道",CCTV-16 奥林匹克
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600098637&cnlid=2027249101
 #EXTINF:-1 group-title="央视频道",CCTV16（4K）
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099502
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099502&cnlid=2027249301
+#EXTINF:-1 tvg-id="CCTV17" group-title="央视频道",CCTV-17 农业农村
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600001810&cnlid=2027249401
 #EXTINF:-1 group-title="央视频道",CCTV4K
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002264
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002264&cnlid=2029810301
 #EXTINF:-1 group-title="央视频道",CCTV8K
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600156816
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600156816&cnlid=2026774101
 #EXTINF:-1 group-title="央视频道",CGTN
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600014550
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600014550&cnlid=2024181701
 #EXTINF:-1 group-title="央视频道",CGTN法语频道
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600084704
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600084704&cnlid=2024181801
 #EXTINF:-1 group-title="央视频道",CGTN俄语频道
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600084758
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600084758&cnlid=2024181901
 #EXTINF:-1 group-title="央视频道",CGTN阿拉伯语频道
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600084782
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600084782&cnlid=2024182001
 #EXTINF:-1 group-title="央视频道",CGTN西班牙语频道
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600084744
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600084744&cnlid=2024182101
 #EXTINF:-1 group-title="央视频道",CGTN外语纪录频道
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600084781
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600084781&cnlid=2024182301
 #EXTINF:-1 group-title="央视频道",CCTV风云剧场频道
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099658
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099658&cnlid=2025637103
 #EXTINF:-1 group-title="央视频道",CCTV第一剧场频道
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099655
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099655&cnlid=2026874203
 #EXTINF:-1 group-title="央视频道",CCTV怀旧剧场频道
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099620
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099620&cnlid=2026874303
+#EXTINF:-1 group-title="央视频道",CCTV世界地理频道
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099637&cnlid=2026874403
+#EXTINF:-1 group-title="央视频道",CCTV风云音乐频道
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099660&cnlid=2026874503
+#EXTINF:-1 group-title="央视频道",CCTV兵器科技频道
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099649&cnlid=2026874603
+#EXTINF:-1 group-title="央视频道",CCTV风云足球频道
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099636&cnlid=2026966203
+#EXTINF:-1 group-title="央视频道",CCTV高尔夫·网球频道
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099659&cnlid=2026874703
+#EXTINF:-1 group-title="央视频道",CCTV女性时尚频道
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099650&cnlid=2026874803
+#EXTINF:-1 group-title="央视频道",CCTV央视文化精品频道
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099653&cnlid=2026874903
+#EXTINF:-1 group-title="央视频道",CCTV央视台球频道
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099652&cnlid=2026875003
+#EXTINF:-1 group-title="央视频道",CCTV电视指南频道
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099656&cnlid=2026875103
+#EXTINF:-1 group-title="央视频道",CCTV卫生健康频道
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600099651&cnlid=2025637003
 #EXTINF:-1 tvg-id="CCTV1" tvg-name="CCTV-1 综合" group-title="央视频道",CCTV-1 综合
 https://raw.githubusercontent.com/TvWasm/cjs/main/cctv.cjs?id=cctv1
 #EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV-2 财经" group-title="央视频道",CCTV-2 财经
@@ -101,68 +121,54 @@ https://raw.githubusercontent.com/TvWasm/cjs/main/cctv.cjs?id=cctveurope
 #EXTINF:-1 tvg-id="CCTV4A" tvg-name="CCTV-4 中文国际（美）" group-title="央视频道",CCTV-4 中文国际（美）
 https://raw.githubusercontent.com/TvWasm/cjs/main/cctv.cjs?id=cctvamerica
 #EXTINF:-1 group-title="卫视频道",北京卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002309
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002309&cnlid=2024052703
 #EXTINF:-1 group-title="卫视频道",江苏卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002521
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002521&cnlid=2024171103
 #EXTINF:-1 group-title="卫视频道",东方卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002483
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002483&cnlid=2024054503
 #EXTINF:-1 group-title="卫视频道",浙江卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002520
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002520&cnlid=2024054703
 #EXTINF:-1 group-title="卫视频道",湖南卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002475
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002475&cnlid=2024054803
 #EXTINF:-1 group-title="卫视频道",湖北卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002508
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002508&cnlid=2024171203
 #EXTINF:-1 group-title="卫视频道",广东卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002485
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002485&cnlid=2024060903
 #EXTINF:-1 group-title="卫视频道",广西卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002509
-#EXTINF:-1 group-title="卫视频道",黑龙江卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002498
-#EXTINF:-1 group-title="卫视频道",海南卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002506
-#EXTINF:-1 group-title="卫视频道",重庆卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002531
-#EXTINF:-1 group-title="卫视频道",深圳卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002481
-#EXTINF:-1 group-title="卫视频道",四川卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002516
-#EXTINF:-1 group-title="卫视频道",河南卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002525
-#EXTINF:-1 group-title="卫视频道",福建东南卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002484
-#EXTINF:-1 group-title="卫视频道",贵州卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002490
-#EXTINF:-1 group-title="卫视频道",江西卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002503
-#EXTINF:-1 group-title="卫视频道",辽宁卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002505
-#EXTINF:-1 group-title="卫视频道",安徽卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002532
-#EXTINF:-1 group-title="卫视频道",河北卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002493
-#EXTINF:-1 group-title="卫视频道",山东卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002513
-#EXTINF:-1 group-title="卫视频道",天津卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600152137
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002509&cnlid=2024060703
 #EXTINF:-1 group-title="卫视频道",吉林卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600190405
-#EXTINF:-1 group-title="卫视频道",陕西卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600190400
-#EXTINF:-1 group-title="卫视频道",甘肃卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600190408
-#EXTINF:-1 group-title="卫视频道",宁夏卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600190737
-#EXTINF:-1 group-title="卫视频道",内蒙古卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600190401
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=610007058&cnlid=2051219401
+#EXTINF:-1 group-title="卫视频道",黑龙江卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002498&cnlid=2029797003
+#EXTINF:-1 group-title="卫视频道",海南卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002506&cnlid=2024055603
+#EXTINF:-1 group-title="卫视频道",重庆卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002531&cnlid=2024061103
+#EXTINF:-1 group-title="卫视频道",深圳卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002481&cnlid=2024061303
+#EXTINF:-1 group-title="卫视频道",四川卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002516&cnlid=2024061403
+#EXTINF:-1 group-title="卫视频道",河南卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002525&cnlid=2029797303
+#EXTINF:-1 group-title="卫视频道",福建东南卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002484&cnlid=2024061503
 #EXTINF:-1 group-title="卫视频道",云南卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600190402
-#EXTINF:-1 group-title="卫视频道",山西卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600190407
-#EXTINF:-1 group-title="卫视频道",青海卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600190406
-#EXTINF:-1 group-title="卫视频道",西藏卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600190403
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600190402&cnlid=2051121303
+#EXTINF:-1 group-title="卫视频道",贵州卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002490&cnlid=2024061603
+#EXTINF:-1 group-title="卫视频道",江西卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002503&cnlid=2024061703
+#EXTINF:-1 group-title="卫视频道",辽宁卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002505&cnlid=2024171303
+#EXTINF:-1 group-title="卫视频道",安徽卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002532&cnlid=2024171403
+#EXTINF:-1 group-title="卫视频道",河北卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002493&cnlid=2024171503
+#EXTINF:-1 group-title="卫视频道",山东卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600002513&cnlid=2029787903
+#EXTINF:-1 group-title="卫视频道",天津卫视
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600152137&cnlid=2019927003
 #EXTINF:-1 group-title="卫视频道",中国教育电视台1频道
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600171827
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600171827&cnlid=2022823801
 #EXTINF:-1 group-title="卫视频道",新疆卫视
-https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600152138
+https://raw.githubusercontent.com/TvWasm/cjs/main/cmg.cjs?id=600152138&cnlid=2050898603
